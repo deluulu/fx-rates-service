@@ -1,0 +1,8 @@
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: exchange-rate-service
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets: [ "exchange-rate-service:8080" ]

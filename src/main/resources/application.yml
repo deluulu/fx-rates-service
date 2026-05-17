@@ -1,0 +1,38 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: exchange-rate-service
+
+  # Propagate trace context to outbound RestClient calls
+  restclient:
+    observation:
+      include-response-headers: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus,env
+  endpoint:
+    health:
+      show-details: always
+  tracing:
+    sampling:
+      probability: 1.0   # sample 100% — lower in production (e.g. 0.1)
+  zipkin:
+    tracing:
+      endpoint: http://localhost:9411/api/v2/spans
+
+logging:
+  pattern:
+    # traceId and spanId are injected by Micrometer Tracing into the MDC
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} %highlight(%-5level) [%X{traceId:-},%X{spanId:-}] %cyan(%logger{36}) - %msg%n"
+  level:
+    root: INFO
+    com.example.observability: DEBUG
+    org.springframework.web.client: DEBUG
+
+frankfurter:
+  base-url: https://api.frankfurter.dev
