@@ -14,7 +14,7 @@ import java.net.URI;
 
 @Slf4j
 @RestController
-@RequestMapping("/rates")
+@RequestMapping("/api/v1/rates")
 @RequiredArgsConstructor
 public class ExchangeRateController {
 
